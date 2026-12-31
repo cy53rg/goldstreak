@@ -1,0 +1,24 @@
+{
+  "network": "testnet",
+  "deployedAt": "2026-12-31T16:11:34.336Z",
+  "escrow": "CC5UZKS522F2YHWZMI5BTIJ4L2CFUMJ4PSENNZHUVUTZLKIVPYYHATWY",
+  "escrowHash": "d19f843d6a85486accd5deca2b9c578bec5569b4c029ffcf61c6db98f43415d3",
+  "escrowTx": "c1e07dda549f0b1a6fee9ee2c31b6f4b041b8aaa8454064b221e6350c380dbec",
+  "rulebooks": {
+    "split": {
+      "address": "CBGQNG5EHLTABFRI4T6HGTLMKDESVEAMK5OVVTW6YT527IFLYJ4JELI5",
+      "hash": "26e1be9475af1e18a94e9df9e4beb2bebf8bb92c1835f54039fddd4439d1c271",
+      "tx": "ecc84240505665160f5b6bdd9f715ebefd2b2f9a9682162086b165bea7616c19"
+    },
+    "settle": {
+      "address": "CBCWP7QA5RHAQLGJK3LAEOICRNSYM2FNZONUU74ULILMI2JJYN35EXP4",
+      "hash": "08baa3ce6fc51e54ad514a577d0fc4721f2dc1c434e5371be210a2ccabcf0a90",
+      "tx": "0159c129c46cc5b85f945e765e8652506fb00a3613d511438865c8518858ceaf"
+    },
+    "loan": {
+      "address": "CC6YYVGGRPPZ3TXYEPGIQZ7L2DBAKD433SMRT534IINXZAQZ6DOHYZS2",
+      "hash": "4c8653d1c75a5a9997ce44ebec26865e9c3d750f434e5a28efb30a869f3f8c15",
+      "tx": "6f74f7f2d822e6df50853b1717e4d837c29667b4f3bf4a65f261c73c64133ee6"
+    }
+  }
+}

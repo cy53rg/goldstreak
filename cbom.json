@@ -1,0 +1,26 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": { "component": { "type": "application", "name": "touchstone-pay", "version": "0.1.0" } },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "name": "SHA-256",
+      "description": "Seals the sponsor's secrets, mixes the hidden cases and fingerprints code. Known quantum attacks leave it with ample margin.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": { "primitive": "hash", "parameterSetIdentifier": "256", "nistQuantumSecurityLevel": 2 }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "Ed25519",
+      "description": "Signs Stellar account transactions. Set by the Stellar network, not by this project. A large quantum computer would break it.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": { "primitive": "signature", "parameterSetIdentifier": "Ed25519", "nistQuantumSecurityLevel": 0 }
+      }
+    }
+  ]
+}

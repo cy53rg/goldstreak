@@ -1,0 +1,16 @@
+{
+  "escrow": "d19f843d6a85486accd5deca2b9c578bec5569b4c029ffcf61c6db98f43415d3",
+  "rulebook-split": "26e1be9475af1e18a94e9df9e4beb2bebf8bb92c1835f54039fddd4439d1c271",
+  "split-honest": "c3eed2c73b6d92dc494adaa10a898d94b39b9c6f07a4674b908f990c111725de",
+  "split-cheat": "bb0d3109d487a6982bf94284c8c998fe2f1da83132dfba0ebb0fb37188120c6b",
+  "split-buggy": "7b231eed14bfbedb62eb934332d2a5f4ff14800e9f6cead9ef989c93317a2ea3",
+  "rulebook-settle": "08baa3ce6fc51e54ad514a577d0fc4721f2dc1c434e5371be210a2ccabcf0a90",
+  "settle-honest": "908ca6a45ef0e98e998047ca69fbd6f5450575ac0864a3fcdca65e23ab816117",
+  "settle-cheat": "98d8e300d671e2061af56aad2a505e30f1700687d4f146bf5e4554b358e0ec2c",
+  "settle-buggy": "16ac121b19cbb6a1dafdb848ba30c86469fee6ed2c67257c6ac6e861c78501c6",
+  "rulebook-loan": "4c8653d1c75a5a9997ce44ebec26865e9c3d750f434e5a28efb30a869f3f8c15",
+  "loan-honest": "efad6011c587225c35744d9c8bfd7e2b031c56b168da1032f71c13ae762b3537",
+  "loan-cheat": "85f5727ec16403a3e6652de93dd87fa3b14184f3750a272b39de2bd08cb35282",
+  "loan-buggy": "cc202e01f6f6d0e4d6b9c3fdd46f87709a3a8d56f1e4d9b93b6b8908661815a2",
+  "phones-a-friend": "84b646387cb141357138cacc111fde14bba1c685443fd7c761f0fff1ca61c2c3"
+}

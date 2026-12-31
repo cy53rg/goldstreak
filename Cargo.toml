@@ -1,0 +1,22 @@
+[workspace]
+resolver = "2"
+members = ["contracts/escrow", "contracts/rulebook-kit", "contracts/rulebooks/*", "contracts/samples/*", "contracts/hostile/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+soroban-sdk = "=26.1.0"
+rulebook-kit = { path = "contracts/rulebook-kit" }
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+debug = 0
+strip = "symbols"
+panic = "abort"
+codegen-units = 1
+lto = true

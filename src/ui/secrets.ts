@@ -1,10 +1,10 @@
-import { hex, secretFor, unhex } from '../chain/touchstone.ts';
+import { hex, secretFor, unhex } from '../chain/escrow.ts';
 
 /**
  * The sponsor's secret opens the hidden tests. It is kept in this browser and offered as a file,
  * because without it the network has to draw the tests instead.
  */
-const STORE = 'touchstone.secrets';
+const STORE = 'goldstreak.secrets';
 
 const all = (): string[] => JSON.parse(localStorage.getItem(STORE) ?? '[]');
 
@@ -15,7 +15,7 @@ export function newSecret(): Uint8Array {
 }
 
 export function remember(root: string): void {
-  if (!/^[0-9a-f]{64}$/.test(root)) throw new Error('This is not a Touchstone secrets file.');
+  if (!/^[0-9a-f]{64}$/.test(root)) throw new Error('This is not a Goldstreak secret file.');
   localStorage.setItem(STORE, JSON.stringify([...new Set([...all(), root])]));
 }
 
@@ -31,6 +31,6 @@ export async function findSecret(seal: Uint8Array): Promise<{ root: string; secr
 export function saveFile(id: number, root: string): void {
   const link = document.createElement('a');
   link.href = `data:text/plain,${root}`;
-  link.download = `touchstone-job-${id}-secret.txt`;
+  link.download = `goldstreak-job-${id}-secret.txt`;
   link.click();
 }

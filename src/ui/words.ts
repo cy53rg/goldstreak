@@ -1,5 +1,5 @@
 import { Offline, Refused, UNITS_PER_XLM, XLM } from '../chain/network.ts';
-import { REFUSALS, STAGE } from '../chain/touchstone.ts';
+import { REFUSALS, STAGE } from '../chain/escrow.ts';
 
 export const short = (id: string) => `${id.slice(0, 4)}…${id.slice(-4)}`;
 

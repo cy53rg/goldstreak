@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
-import { type Job, countJobs, getJob } from '../chain/touchstone.ts';
+import { type Job, countJobs, getJob } from '../chain/escrow.ts';
 import { mine } from './accounts.ts';
 import { Problem } from './parts.tsx';
 import { STAGE_WORDS, explain, money } from './words.ts';

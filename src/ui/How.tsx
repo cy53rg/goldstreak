@@ -1,5 +1,5 @@
 import { link } from '../chain/network.ts';
-import { ESCROW } from '../chain/touchstone.ts';
+import { ESCROW } from '../chain/escrow.ts';
 import { Out } from './parts.tsx';
 
 export const How = () => (
@@ -7,7 +7,7 @@ export const How = () => (
     <h1>How the code earns the money</h1>
     <p>
       Paying for code usually means trusting somebody: the client who says it is not good enough, or the platform that
-      decides. Touchstone removes that person. The order of four steps does the work.
+      decides. Goldstreak removes that person. The order of four steps does the work.
     </p>
     <ol class="steps">
       <li>

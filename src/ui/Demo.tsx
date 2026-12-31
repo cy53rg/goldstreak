@@ -11,7 +11,7 @@ import {
   secretFor,
   submit,
   unhex,
-} from '../chain/touchstone.ts';
+} from '../chain/escrow.ts';
 import { Case, FilePick, Hallmark, type Line, Money, Problem, Record } from './parts.tsx';
 import { practice, ready } from './accounts.ts';
 import { newSecret } from './secrets.ts';

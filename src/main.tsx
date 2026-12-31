@@ -65,7 +65,7 @@ function App() {
       <header class="top">
         <a class="brand" href="#/">
           <img src="./icon.svg" alt="" width="30" height="30" />
-          Touchstone
+          Goldstreak
         </a>
         <nav aria-label="Main">
           {tab('#/', 'Try it')}

@@ -24,7 +24,7 @@ import {
   secretFor,
   submit,
   unhex,
-} from '../src/chain/touchstone.ts';
+} from '../src/chain/escrow.ts';
 
 type Entry = { what: string; result: string; expected: boolean; tx?: string };
 const entries: Entry[] = [];

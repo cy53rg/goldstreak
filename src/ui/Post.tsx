@@ -2,7 +2,7 @@ import { StrKey } from '@stellar/stellar-sdk';
 import { useState } from 'preact/hooks';
 import { XLM } from '../chain/network.ts';
 import { KINDS, type Kind, RULEBOOKS, rulebookHash } from '../chain/rulebooks.ts';
-import { openJob, unhex } from '../chain/touchstone.ts';
+import { openJob, unhex } from '../chain/escrow.ts';
 import { connectedWallet, practice, ready } from './accounts.ts';
 import { Problem } from './parts.tsx';
 import { newSecret } from './secrets.ts';

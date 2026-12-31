@@ -1,12 +1,17 @@
-# Touchstone
+# Goldstreak
 
 **Pay for code when it passes. Nobody has to say yes.**
+
+[Open the live app](https://cy53rg.github.io/goldstreak/) (no wallet needed)
 
 A sponsor locks a payment on Stellar together with a public rulebook. A builder seals their code. Only then do the
 hidden tests come into existence, inside the network, and the transaction that passes the last one also pays the
 builder. No client, judge, platform or server can approve it, block it or change it.
 
 ![A submission that passes the public examples but fails a hidden test](docs/refused.png)
+
+Goldsmiths used to rub metal on a dark stone and read the streak it left. Here every hidden test leaves a streak, and
+the payment moves when all of them are gold.
 
 ## How to run
 
@@ -27,7 +32,7 @@ decides.
 
 Small slips in this kind of code are expensive. In November 2025 a rounding error in Balancer V2 led to losses of more
 than $120 million across Balancer and its forks
-([OpenZeppelin's analysis](https://www.openzeppelin.com/news/understanding-the-balancer-v2-exploit)). Touchstone is not
+([OpenZeppelin's analysis](https://www.openzeppelin.com/news/understanding-the-balancer-v2-exploit)). Goldstreak is not
 an audit and we do not claim it would have caught that one. It makes checking the arithmetic part of getting paid.
 
 ## Why the code cannot be fitted to the tests
@@ -110,7 +115,7 @@ builders a warning to read it first.
 
 [Fides Gate](https://github.com/gugusbintang/fides-gate) releases money when GitHub reports that checks passed, so
 GitHub is trusted. [PayOnPass](https://github.com/Roy-Zidomi/PayOnPass) has verifiers vote off chain.
-[pay-on-pass](https://github.com/vijaygopalbalasa/pay-on-pass) lets a person approve. Touchstone runs the tests
+[pay-on-pass](https://github.com/vijaygopalbalasa/pay-on-pass) lets a person approve. Goldstreak runs the tests
 themselves on chain, on cases that did not exist when the code was sealed. The price is that it covers fewer kinds
 of code.
 

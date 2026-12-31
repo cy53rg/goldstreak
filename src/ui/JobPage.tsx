@@ -14,7 +14,7 @@ import {
   reveal,
   run,
   submit,
-} from '../chain/touchstone.ts';
+} from '../chain/escrow.ts';
 import { mine, practice, ready } from './accounts.ts';
 import { Case, FilePick, Hallmark, type Line, Money, Out, Problem, Record, Who } from './parts.tsx';
 import { findSecret, remember, saveFile } from './secrets.ts';

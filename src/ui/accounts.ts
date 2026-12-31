@@ -4,7 +4,7 @@ import { PASSPHRASE, type Signer, exists, fund, keySigner } from '../chain/netwo
 export type Role = 'sponsor' | 'builder';
 export type Me = Signer & { label: string; practice: boolean };
 
-const STORE = 'touchstone.practice';
+const STORE = 'goldstreak.practice';
 
 /**
  * Practice accounts let anybody try both sides without a wallet. Their keys stay in this browser and

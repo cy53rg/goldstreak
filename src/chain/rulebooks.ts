@@ -1,7 +1,7 @@
 import type { xdr } from '@stellar/stellar-sdk';
 import deployment from '../../deployments/testnet.json' with { type: 'json' };
 import { address, ask, bytes, i128, list, u32 } from './network.ts';
-import { hex } from './touchstone.ts';
+import { hex } from './escrow.ts';
 
 export type Kind = 'split' | 'settle' | 'loan';
 type Split = { total: bigint; weights: number[] };

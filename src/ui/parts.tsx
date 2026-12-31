@@ -2,7 +2,7 @@ import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { link } from '../chain/network.ts';
 import { type Kind, type Shown, RULEBOOKS, showCase } from '../chain/rulebooks.ts';
-import { type Attempt, type Job, STAGE, hex } from '../chain/touchstone.ts';
+import { type Attempt, type Job, STAGE, hex } from '../chain/escrow.ts';
 import { explain, money, short } from './words.ts';
 
 export function Out({ href, children }: { href: string; children: ComponentChildren }) {

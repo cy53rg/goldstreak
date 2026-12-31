@@ -1,5 +1,5 @@
 #![no_std]
-//! Touchstone: money that is released when code passes hidden tests. Nobody approves the payment.
+//! Goldstreak: money that is released when code passes hidden tests. Nobody approves the payment.
 //!
 //! 1. The sponsor locks money, a public rulebook and a sealed secret (`open`).
 //! 2. The builder seals the exact code (`submit`). Only now can the secret come out (`reveal`).

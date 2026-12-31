@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import deployment from '../deployments/testnet.json' with { type: 'json' };
 import { KINDS, RULEBOOKS, rulebookHash } from '../src/chain/rulebooks.ts';
-import { REFUSALS, hex, secretChain, secretFor, unhex } from '../src/chain/touchstone.ts';
+import { REFUSALS, hex, secretChain, secretFor, unhex } from '../src/chain/escrow.ts';
 import { money, parseMoney, span } from '../src/ui/words.ts';
 
 const root = new Uint8Array(32).fill(7);

@@ -2,7 +2,7 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
   "version": 1,
-  "metadata": { "component": { "type": "application", "name": "touchstone-pay", "version": "0.1.0" } },
+  "metadata": { "component": { "type": "application", "name": "goldstreak", "version": "0.1.0" } },
   "components": [
     {
       "type": "cryptographic-asset",

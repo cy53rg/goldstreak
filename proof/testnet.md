@@ -19,11 +19,11 @@ Contract: [CC5UZKS522F2YHWZMI5BTIJ4L2CFUMJ4PSENNZHUVUTZLKIVPYYHATWY](https://ste
 | loan: cheat code | Failed test 1, rule 3. Nothing paid | [receipt](https://stellar.expert/explorer/testnet/tx/1ae0e99f0d9da364cea00b58cceada2280c9df495fb8a8c3f4757a59054da052) |
 | settle: buggy code | Failed test 2, rule 3. Nothing paid | [receipt](https://stellar.expert/explorer/testnet/tx/8db4df434a8459d547edf95bee828f4a07b75d1d401ca140e3cd98c468178861) |
 | split: honest code | 20 of 20 passed, builder paid | [receipt](https://stellar.expert/explorer/testnet/tx/f559739d97b9cee11f0868a08078d68a1032a34c6e7141d278ecde325bb71405) |
-| split: anyone replays the hidden tests for free | 20 of 20 pass again | refused before it was sent |
+| split: anyone replays the hidden tests for free | 20 of 20 pass again | free check, no transaction |
 | loan: buggy code | Failed test 1, rule 3. Nothing paid | [receipt](https://stellar.expert/explorer/testnet/tx/5e4667f98c968525ddd7e575aeef1b4d712c0ccceb16dec6dbc83d45e810647b) |
 | settle: honest code | 20 of 20 passed, builder paid | [receipt](https://stellar.expert/explorer/testnet/tx/debe89f76eced85627cacda03f8d120cd79b5a7ac6941f21e6748a3af78ae94c) |
-| settle: anyone replays the hidden tests for free | 20 of 20 pass again | refused before it was sent |
+| settle: anyone replays the hidden tests for free | 20 of 20 pass again | free check, no transaction |
 | loan: honest code | 20 of 20 passed, builder paid | [receipt](https://stellar.expert/explorer/testnet/tx/e20786c7c7163e8b97d3894b74d5e991cefd2f5d6bb3f777e79f936b0cceea95) |
-| loan: anyone replays the hidden tests for free | 20 of 20 pass again | refused before it was sent |
+| loan: anyone replays the hidden tests for free | 20 of 20 pass again | free check, no transaction |
 | silent sponsor: the network draws the tests | Tests drawn after 60 seconds | [receipt](https://stellar.expert/explorer/testnet/tx/e6fd098a09368608bc665ac6cfc32cba067a4d7321db6891568cc759f457de3d) |
 | silent sponsor: builder is still paid | Job 3 | [receipt](https://stellar.expert/explorer/testnet/tx/9cfa4f06d76e571d882775433a647754f1062200b55f857190cd458b595f9fe7) |

@@ -66,7 +66,7 @@ export function Post() {
     <div class="page">
       <h1>Post a job</h1>
       <p>
-        You pay from {me.label === 'Freighter' ? 'your Freighter wallet' : 'a practice account'} ({short(me.address)}).
+        You pay from a practice account ({short(me.address)}).
         This is Stellar’s test network, so the money has no value.
       </p>
       <form onSubmit={post}>

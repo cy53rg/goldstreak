@@ -3,13 +3,11 @@ import '@fontsource-variable/hanken-grotesk';
 import './style.css';
 import { render } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { connectFreighter, connectedWallet } from './ui/accounts.ts';
 import { Demo } from './ui/Demo.tsx';
 import { How } from './ui/How.tsx';
 import { JobPage } from './ui/JobPage.tsx';
 import { Jobs } from './ui/Jobs.tsx';
 import { Post } from './ui/Post.tsx';
-import { explain, short } from './ui/words.ts';
 
 const Home = () => (
   <>
@@ -35,8 +33,6 @@ function screen(path: string) {
 
 function App() {
   const [path, setPath] = useState(location.hash);
-  const [wallet, setWallet] = useState(connectedWallet());
-  const [problem, setProblem] = useState('');
   const main = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -48,11 +44,6 @@ function App() {
     addEventListener('hashchange', move);
     return () => removeEventListener('hashchange', move);
   }, []);
-
-  const connect = () => {
-    setProblem('');
-    connectFreighter().then(setWallet, (p) => setProblem(explain(p)));
-  };
 
   const tab = (to: string, name: string) => (
     <a href={to} aria-current={path === to || (to === '#/' && !path) ? 'page' : undefined}>
@@ -73,20 +64,8 @@ function App() {
           {tab('#/jobs', 'Jobs')}
           {tab('#/how', 'How it works')}
         </nav>
-        {wallet ? (
-          <span class="wallet">Freighter {short(wallet.address)}</span>
-        ) : (
-          <button type="button" class="plain wallet" onClick={connect}>
-            Connect Freighter
-          </button>
-        )}
       </header>
-      {problem && (
-        <p class="problem top-problem" role="alert">
-          {problem}
-        </p>
-      )}
-      <main ref={main} tabIndex={-1} key={wallet?.address}>
+      <main ref={main} tabIndex={-1}>
         {screen(path)}
       </main>
       <footer>

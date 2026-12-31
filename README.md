@@ -106,8 +106,8 @@ builders a warning to read it first.
 - **The silent-sponsor path is weaker.** A sponsor can work out the result in private and stay silent to get a second
   draw, which only hurts code that is partly wrong. The network's random draw is not known when the code is sealed, but a builder
   could wrap the draw in a contract that cancels unlucky ones and try again. Sponsors avoid this by answering in time.
-- **Freighter** support follows its published interface, but has not been tried with a real wallet yet. All live runs
-  so far used practice accounts.
+- **No wallet support yet.** The app signs with two practice accounts it makes in your browser, and all live runs so
+  far used practice accounts.
 - **Stellar signatures are Ed25519**, which a large quantum computer would break. The seals and fingerprints here use
   SHA-256, which is expected to hold. See [cbom.json](cbom.json).
 

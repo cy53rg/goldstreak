@@ -139,7 +139,7 @@ writeFileSync(
     '',
     '| What | Result | Receipt |',
     '|---|---|---|',
-    ...entries.map((e) => `| ${e.what} | ${e.expected ? '' : 'NOT AS EXPECTED: '}${e.result} | ${e.tx ? `[receipt](${e.tx})` : 'refused before it was sent'} |`),
+    ...entries.map((e) => `| ${e.what} | ${e.expected ? '' : 'NOT AS EXPECTED: '}${e.result} | ${e.tx ? `[receipt](${e.tx})` : e.result.startsWith('Refused') ? 'refused before it was sent' : 'free check, no transaction'} |`),
     '',
   ].join('\n'),
 );

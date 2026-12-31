@@ -96,4 +96,6 @@ function App() {
   );
 }
 
-render(<App />, document.getElementById('app')!);
+const app = document.getElementById('app')!;
+app.replaceChildren(); // the headline in index.html covers the wait for this script
+render(<App />, app);

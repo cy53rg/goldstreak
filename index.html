@@ -13,10 +13,22 @@
       content="Lock the payment, publish the rules, and let hidden tests on Stellar decide. Nobody approves it and nobody can block it."
     />
     <meta name="theme-color" content="#dfe5e3" />
+    <link rel="stylesheet" href="/src/style.css" />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <main id="loading">
+        <div class="hero">
+          <h1>Pay for code when it passes. Nobody has to say yes.</h1>
+          <p>
+            Lock the payment and publish the rules. Hidden tests on Stellar decide, and the test that passes last sends
+            the money. For teams that hire people to write code that moves money.
+          </p>
+        </div>
+        <p role="status">Loading the live demo. On a slow connection this can take a minute.</p>
+      </main>
+    </div>
     <noscript>Goldstreak talks to the Stellar network from your browser, so it needs JavaScript.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>

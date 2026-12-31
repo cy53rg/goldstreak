@@ -6,7 +6,8 @@
 
 A sponsor locks a payment on Stellar together with a public rulebook. A builder seals their code. Only then do the
 hidden tests come into existence, inside the network, and the transaction that passes the last one also pays the
-builder. No client, judge, platform or server can approve it, block it or change it.
+builder. With a published rulebook and payment in XLM, no client, judge, platform or server can approve it, block it
+or change it.
 
 ![A submission that passes the public examples but fails a hidden test](docs/refused.png)
 
@@ -100,9 +101,12 @@ builders a warning to read it first.
   cases almost never hit. Passing shows that the code follows the rules on cases nobody could choose. It does not show
   that nothing is hidden. Read the code, or check each answer against the rules where you use it.
 - **The sponsor receives compiled code**, not its source. Ask for the source separately if you need it.
-- **A sponsor can write a rulebook that nobody passes.** The builder has to read it, or use one of the published ones,
-  before working. For those, the app offers free practice runs.
-- **Submitted code is public** from the moment it is sealed. If it fails, the sponsor has still seen it.
+- **A sponsor's own rulebook has to be trusted or read.** It can be impossible to pass, it can call another contract
+  and change its mind after seeing the code, and it runs inside the builder's transaction, so it can ask to spend the
+  builder's money. The app refuses to sign such a request. Another client has to make the same check. The published
+  rulebooks do none of this, and the app offers free practice runs for them.
+- **Submitted code is public** from the moment it is sealed. If it fails, the sponsor has still seen it. A practice run
+  also puts the code on the public test network, before it is sealed.
 - **The silent-sponsor path is weaker.** A sponsor can work out the result in private and stay silent to get a second
   draw, which only hurts code that is partly wrong. The network's random draw is not known when the code is sealed, but a builder
   could wrap the draw in a contract that cancels unlucky ones and try again. Sponsors avoid this by answering in time.
@@ -114,7 +118,8 @@ builders a warning to read it first.
 ## Others working on this
 
 [Fides Gate](https://github.com/gugusbintang/fides-gate) releases money when GitHub reports that checks passed, so
-GitHub is trusted. [PayOnPass](https://github.com/Roy-Zidomi/PayOnPass) has verifiers vote off chain.
+GitHub is trusted. [PayOnPass](https://github.com/Roy-Zidomi/PayOnPass) has chosen verifiers run the tests
+off chain and vote on the result.
 [pay-on-pass](https://github.com/vijaygopalbalasa/pay-on-pass) lets a person approve. Goldstreak runs the tests
 themselves on chain, on cases that did not exist when the code was sealed. The price is that it covers fewer kinds
 of code.

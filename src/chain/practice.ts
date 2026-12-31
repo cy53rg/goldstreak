@@ -4,7 +4,7 @@ import { judge } from './rulebooks.ts';
 export const PRACTICE_CASES = 40;
 
 /**
- * Lets a builder test code before sealing it: a private copy goes on the network, and the rulebook
+ * Lets a builder test code before sealing it: a separate, public copy goes on the network, and the rulebook
  * judges it on made-up cases. The questions are free and do not use up a try.
  */
 export async function practiceRun(

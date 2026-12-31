@@ -116,6 +116,23 @@ export async function send<T>(signer: Signer, operation: xdr.Operation): Promise
   }
 }
 
+/**
+ * A sponsor's own rulebook or token runs inside the builder's transaction, and could ask to spend the
+ * builder's money there. So the signer only ever approves the call the app made itself. The one step
+ * that also moves the signer's money is `open`, where the sponsor locks the payment.
+ */
+export function asksForMore(operation: xdr.Operation, auth: xdr.SorobanAuthorizationEntry[]): boolean {
+  const body = operation.body;
+  const host = body.type === 'invokeHostFunction' ? body.invokeHostFunctionOp.hostFunction : null;
+  const call = host?.type === 'hostFunctionTypeInvokeContract' ? host.invokeContract : null;
+  const own = call && call.toXDR('base64');
+  const opening = call && String(call.functionName) === 'open';
+  return auth.some(({ rootInvocation: { function: root, subInvocations } }) => {
+    const asked = root.type === 'sorobanAuthorizedFunctionTypeContractFn' ? root.contractFn.toXDR('base64') : null;
+    return asked !== own || (subInvocations.length > 0 && !opening);
+  });
+}
+
 async function sendOnce<T>(signer: Signer, operation: xdr.Operation): Promise<Sent<T> & { ok: boolean }> {
   const account = await steady(() => server.getAccount(signer.address));
   const draft = new TransactionBuilder(account, { fee: '1000000', networkPassphrase: PASSPHRASE })
@@ -124,6 +141,9 @@ async function sendOnce<T>(signer: Signer, operation: xdr.Operation): Promise<Se
     .build();
   const trial = await steady(() => server.simulateTransaction(draft));
   if (rpc.Api.isSimulationError(trial)) throw refusal(trial.error);
+  if (asksForMore(operation, trial.result?.auth ?? [])) {
+    throw new Error('Stopped: this rulebook or token also asks for permission to use your account. Nothing was signed.');
+  }
 
   const signed = await signer.sign(rpc.assembleTransaction(draft, trial).build());
   // Sending the same signed transaction twice is harmless: the network keeps one.

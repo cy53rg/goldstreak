@@ -104,7 +104,7 @@ export function JobPage({ id }: { id: number }) {
     });
 
   const runNext = () =>
-    act('Running hidden tests on the network…', 'All tests done.', async () => {
+    act('Running hidden tests on the network…', 'Test run finished.', async () => {
       await ready(builder!);
       let result = await run(builder!, id);
       for (let next = await load(); next.stage === STAGE.testing; next = await load()) {
@@ -117,7 +117,7 @@ export function JobPage({ id }: { id: number }) {
   const rehearse = async () => {
     setProblem('');
     setNote('');
-    setBusy('Putting a private copy on the test network…');
+    setBusy('Putting a practice copy on the public test network…');
     try {
       await ready(builder!);
       const result = await practiceRun(builder!, book!.address, file!.code, (n) =>
@@ -322,8 +322,8 @@ export function JobPage({ id }: { id: number }) {
         </dl>
         {!book && (
           <p class="problem">
-            This rulebook is not one of ours. A sponsor can write rules that no code can pass. Read its source and
-            test against it before you work on this job.
+            This rulebook is not one of ours. A sponsor can write rules that no code can pass, or rules that change
+            after your code is sealed. Read its source and test against it before you work on this job.
           </p>
         )}
         {book && (

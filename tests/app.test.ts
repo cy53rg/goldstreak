@@ -3,6 +3,8 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import deployment from '../deployments/testnet.json' with { type: 'json' };
+import { Address, Contract, xdr } from '@stellar/stellar-sdk';
+import { XLM, asksForMore } from '../src/chain/network.ts';
 import { KINDS, RULEBOOKS, rulebookHash } from '../src/chain/rulebooks.ts';
 import { REFUSALS, hex, secretChain, secretFor, unhex } from '../src/chain/escrow.ts';
 import { money, parseMoney, span } from '../src/ui/words.ts';
@@ -74,4 +76,30 @@ test('a wrong number of answers is named first', () => {
   assert.equal(settle.note, 'The code used 2 payments for 2 people, and it needs fewer than 2.');
   const loan = RULEBOOKS.loan.show({ loan: 10n, rate: 0, months: 2 }, [10n]);
   assert.equal(loan.note, 'The code gave 1 payment for 2 months.');
+});
+
+test('the app never signs a request that a rulebook or token slips in', () => {
+  const thief = 'CBOEJMBBBOQAKSMK6P5ADBLRWO5BTHYLANXWZOKTESMTJGAL6KTSNFHF';
+  const fn = (contract: string, name: string) =>
+    new xdr.InvokeContractArgs({ contractAddress: Address.fromString(contract).toScAddress(), functionName: name, args: [] });
+  const invocation = (contract: string, name: string, sub: xdr.SorobanAuthorizedInvocation[] = []) =>
+    new xdr.SorobanAuthorizedInvocation({
+      function: xdr.SorobanAuthorizedFunction.sorobanAuthorizedFunctionTypeContractFn(fn(contract, name)),
+      subInvocations: sub,
+    });
+  const entry = (root: xdr.SorobanAuthorizedInvocation) =>
+    new xdr.SorobanAuthorizationEntry({
+      credentials: xdr.SorobanCredentials.sorobanCredentialsSourceAccount(),
+      rootInvocation: root,
+    });
+  const escrow = deployment.escrow;
+  const call = (name: string) => new Contract(escrow).call(name);
+  const transfer = invocation(XLM, 'transfer');
+
+  assert.equal(asksForMore(call('run'), [entry(invocation(escrow, 'run'))]), false, 'a normal run');
+  assert.equal(asksForMore(call('refund'), []), false, 'a step that needs no approval');
+  assert.equal(asksForMore(call('open'), [entry(invocation(escrow, 'open', [transfer]))]), false, 'locking the money');
+  assert.equal(asksForMore(call('run'), [entry(invocation(escrow, 'run', [transfer]))]), true, 'a transfer hidden inside run');
+  assert.equal(asksForMore(call('run'), [entry(invocation(escrow, 'run')), entry(transfer)]), true, 'a transfer beside run');
+  assert.equal(asksForMore(call('run'), [entry(invocation(thief, 'open', [transfer]))]), true, 'a false open');
 });

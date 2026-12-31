@@ -28,6 +28,7 @@ type Rulebook = {
 
 const num = (n: bigint | number) => n.toLocaleString('en-US');
 const person = (i: number) => `Person ${String.fromCharCode(65 + i)}`;
+const counted = (n: number, thing: string) => `${n} ${thing}${n === 1 ? '' : 's'}`;
 const units = (n: bigint) => `${num(n)} ${n === 1n ? 'unit' : 'units'}`;
 
 export const RULEBOOKS: Record<Kind, Rulebook> = {
@@ -58,6 +59,8 @@ export const RULEBOOKS: Record<Kind, Rulebook> = {
         })),
         note: !shares
           ? 'The code gave no answer.'
+          : shares.length !== c.weights.length
+            ? `The code gave ${counted(shares.length, 'share')} for ${c.weights.length} people.`
           : gap === 0n
             ? `The shares add up to exactly ${units(c.total)}.${worst > 0 ? ` But ${person(worst - 1)} is more than one unit away from a fair share.` : ''}`
             : `The shares add up to ${units(given)}. That is ${units(gap < 0n ? -gap : gap)} ${gap > 0n ? 'short' : 'too many'}.`,
@@ -87,6 +90,8 @@ export const RULEBOOKS: Record<Kind, Rulebook> = {
         rows: c.balances.map((b, i) => ({ who: person(i), given: say(b), answer: say(left[i]!) })),
         note: !payments
           ? 'The code gave no answer.'
+          : payments.length >= c.balances.length
+            ? `The code used ${counted(payments.length, 'payment')} for ${c.balances.length} people, and it needs fewer than ${c.balances.length}.`
           : empty
             ? `${payments.length} payments, but ${empty} of them ${empty === 1 ? 'is' : 'are'} for nothing.`
             : open
@@ -117,6 +122,8 @@ export const RULEBOOKS: Record<Kind, Rulebook> = {
         rows,
         note: !plan
           ? 'The code gave no answer.'
+          : plan.length !== c.months
+            ? `The code gave ${counted(plan.length, 'payment')} for ${c.months} months.`
           : owed === 0n
             ? 'The loan ends at exactly zero.'
             : owed > 0n

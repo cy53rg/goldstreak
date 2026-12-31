@@ -66,3 +66,12 @@ test('a case explains exactly what went wrong', () => {
   assert.match(RULEBOOKS.loan.show({ loan: 1_000n, rate: 10_000, months: 2 }, [508n, 507n]).note, /exactly zero/);
   assert.equal(RULEBOOKS.loan.show({ loan: 1_000n, rate: 0, months: 2 }, null).note, 'The code gave no answer.');
 });
+
+test('a wrong number of answers is named first', () => {
+  const split = RULEBOOKS.split.show({ total: 9n, weights: [1, 2, 3] }, [9n]);
+  assert.equal(split.note, 'The code gave 1 share for 3 people.');
+  const settle = RULEBOOKS.settle.show({ balances: [-5n, 5n] }, [[0, 1, 2n], [0, 1, 3n]]);
+  assert.equal(settle.note, 'The code used 2 payments for 2 people, and it needs fewer than 2.');
+  const loan = RULEBOOKS.loan.show({ loan: 10n, rate: 0, months: 2 }, [10n]);
+  assert.equal(loan.note, 'The code gave 1 payment for 2 months.');
+});

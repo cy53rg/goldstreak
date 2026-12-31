@@ -25,7 +25,12 @@ has to say the work is good. The client can stall, the builder can hand in code 
 an escrow platform is one more person to trust. Tests on somebody's server do not fix it, because whoever runs them
 decides.
 
-## Why the tests cannot be cheated
+Small slips in this kind of code are expensive. In November 2025 a rounding error in Balancer V2 led to losses of more
+than $120 million across Balancer and its forks
+([OpenZeppelin's analysis](https://www.openzeppelin.com/news/understanding-the-balancer-v2-exploit)). Touchstone is not
+an audit and we do not claim it would have caught that one. It makes checking the arithmetic part of getting paid.
+
+## Why the code cannot be fitted to the tests
 
 | Step | What happens | What it stops |
 |---|---|---|
@@ -86,10 +91,15 @@ builders a warning to read it first.
   applications. Nothing here can judge design or taste.
 - **Tests are samples.** Code that is wrong in one case out of ten passes 30 tests about 4 times in 100. Ask for more
   tests when rare faults matter.
+- **A planted fault can slip through.** A dishonest builder can hide a trigger, such as one exact amount, that random
+  cases almost never hit. Passing shows that the code follows the rules on cases nobody could choose. It does not show
+  that nothing is hidden. Read the code, or check each answer against the rules where you use it.
+- **The sponsor receives compiled code**, not its source. Ask for the source separately if you need it.
 - **A sponsor can write a rulebook that nobody passes.** The builder has to read it, or use one of the published ones,
   before working. For those, the app offers free practice runs.
 - **Submitted code is public** from the moment it is sealed. If it fails, the sponsor has still seen it.
-- **The silent-sponsor path is weaker.** The network's random draw is not known when the code is sealed, but a builder
+- **The silent-sponsor path is weaker.** A sponsor can work out the result in private and stay silent to get a second
+  draw, which only hurts code that is partly wrong. The network's random draw is not known when the code is sealed, but a builder
   could wrap the draw in a contract that cancels unlucky ones and try again. Sponsors avoid this by answering in time.
 - **Freighter** support follows its published interface, but has not been tried with a real wallet yet. All live runs
   so far used practice accounts.

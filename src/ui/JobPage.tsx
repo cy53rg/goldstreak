@@ -223,7 +223,7 @@ export function JobPage({ id }: { id: number }) {
                   Let the network draw the tests
                 </button>
               )}
-              {!root && sponsor && <SecretFile onLoad={() => load().catch(() => {})} onProblem={setProblem} />}
+              {!root && <SecretFile onLoad={() => load().catch(() => {})} onProblem={setProblem} />}
             </div>
           </>
         )}
@@ -263,7 +263,8 @@ export function JobPage({ id }: { id: number }) {
         {stage === STAGE.paid && attempt && (
           <p>
             The code that passed is live at <Who id={attempt.work} />. It can only calculate and has no owner, so it
-            will give the same answers from now on. Call it from your own contract or app.
+            will give the same answers from now on. Read it before you
+            rely on it: tests are samples, and a rare fault can slip past them.
           </p>
         )}
         {stage === STAGE.refunded && <p>No code passed, and the sponsor has the money back.</p>}

@@ -4,7 +4,7 @@ import { Out } from './parts.tsx';
 
 export const How = () => (
   <div class="page how">
-    <h1>Why bad work does not get paid</h1>
+    <h1>How the code earns the money</h1>
     <p>
       Paying for code usually means trusting somebody: the client who says it is not good enough, or the platform that
       decides. Touchstone removes that person. The order of four steps does the work.
@@ -49,6 +49,11 @@ export const How = () => (
       <dd>
         The sponsor chooses how many tests must pass. Code that is wrong in one case out of ten passes 30 tests about
         4 times in 100. For rarer faults, ask for more tests.
+      </dd>
+      <dt>The builder hides a rare fault on purpose?</dt>
+      <dd>
+        A trigger for one exact amount could slip past random tests. Passing shows that the code follows the rules on
+        cases nobody could choose, not that nothing is hidden. Read the code before you rely on it.
       </dd>
     </dl>
 

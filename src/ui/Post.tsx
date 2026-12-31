@@ -3,7 +3,7 @@ import { useState } from 'preact/hooks';
 import { XLM } from '../chain/network.ts';
 import { KINDS, type Kind, RULEBOOKS, rulebookHash } from '../chain/rulebooks.ts';
 import { openJob, unhex } from '../chain/escrow.ts';
-import { connectedWallet, practice, ready } from './accounts.ts';
+import { practice, ready } from './accounts.ts';
 import { Problem } from './parts.tsx';
 import { newSecret } from './secrets.ts';
 import { explain, now, parseMoney, short } from './words.ts';
@@ -21,7 +21,7 @@ export function Post() {
   const [hours, setHours] = useState(48);
   const [busy, setBusy] = useState('');
   const [problem, setProblem] = useState('');
-  const me = connectedWallet() ?? practice('sponsor');
+  const me = practice('sponsor');
 
   const post = async (e: Event) => {
     e.preventDefault();
